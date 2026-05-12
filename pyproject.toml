@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mini-claude-code"
+version = "1.0.0"
+description = "面向开发者的 AI 编程助手，基于 Agent Loop 架构实现 LLM 多轮推理与工具调用"
+requires-python = ">=3.11"
+license = "MIT"
+readme = "README.md"
+dependencies = [
+    "anthropic>=0.40.0",
+    "openai>=1.50.0",
+    "rich>=13.0.0",
+]
+
+[project.scripts]
+mini-claude-py = "mini_claude.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["mini_claude*"]
