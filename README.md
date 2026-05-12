@@ -17,7 +17,7 @@
 
 ## 技术栈
 
-Python 3.11+、asyncio、Anthropic/OpenAI Async SDK（Streaming）、MCP（JSON-RPC 2.0）、Rich CLI、文件型存储
+Python 3.11+、asyncio、Anthropic/OpenAI Async SDK（Streaming）、MCP（JSON-RPC 2.0）、Rich CLI
 
 ## 快速开始
 
