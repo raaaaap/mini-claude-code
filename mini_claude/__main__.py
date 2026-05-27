@@ -7,12 +7,14 @@ import asyncio
 import os
 import signal
 import sys
+from pathlib import Path
 
 from .agent import Agent
 from .ui import print_welcome, print_user_prompt, print_error, print_info, print_plan_for_approval, print_plan_approval_options
 from .session import load_session, get_latest_session_id
 from .memory import list_memories
 from .skills import discover_skills, resolve_skill_prompt, get_skill_by_name, execute_skill
+from dotenv import load_dotenv
 
 
 def parse_args() -> argparse.Namespace:
@@ -189,6 +191,9 @@ async def run_repl(agent: Agent) -> None:
 
 
 def main() -> None:
+    # Load .env from project root (where the module is located)
+    env_path = Path(__file__).resolve().parent.parent / '.env'
+    load_dotenv(dotenv_path=env_path)
     args = parse_args()
 
     if args.help:
